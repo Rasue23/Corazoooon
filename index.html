@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Corazón Celeste</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(#dff6ff, #bfe9ff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Contenedor */
+.container {
+  position: relative;
+  width: 200px;
+  height: 200px;
+}
+
+/* Corazón */
+.heart {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #87cefa;
+  transform: rotate(-45deg);
+  animation: latido 1.5s infinite ease-in-out;
+  box-shadow: 0 0 25px rgba(135,206,250,0.6);
+}
+
+.heart::before,
+.heart::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #87cefa;
+  border-radius: 50%;
+}
+
+.heart::before { top: -50%; }
+.heart::after { left: 50%; }
+
+/* Latido */
+@keyframes latido {
+  0%, 100% { transform: scale(1) rotate(-45deg); }
+  50% { transform: scale(1.08) rotate(-45deg); }
+}
+
+/* TEXTO */
+.texto {
+  position: absolute;
+  top: 20%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  width: 60%;
+  text-align: center;
+  color: rgb(0, 0, 0);
+
+  font-family: "Arial Nova", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-weight: bold; /* 🔥 negrita */
+  font-style: italic;
+
+  font-size: clamp(14px, 2.5vw, 22px);
+  line-height: 1.2;
+  letter-spacing: 0.5px;
+
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Cursor tipo máquina */
+.cursor {
+  display: inline-block;
+  width: 2px;
+  background: white;
+  margin-left: 3px;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 50%, 100% { opacity: 1; }
+  25%, 75% { opacity: 0; }
+}
+
+/* Corazones pequeños */
+.small-heart {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: #87cefa;
+  transform: rotate(-45deg);
+  animation: salir 4s linear infinite;
+  opacity: 0.8;
+}
+
+.small-heart::before,
+.small-heart::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: #87cefa;
+  border-radius: 50%;
+}
+
+.small-heart::before { top: -7px; }
+.small-heart::after { left: 7px; }
+
+@keyframes salir {
+  0% {
+    transform: translate(0, 0) scale(1) rotate(-45deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--x), var(--y)) scale(0.4) rotate(-45deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="heart"></div>
+  <div class="texto">
+    <span id="texto-maquina"></span><span class="cursor"></span>
+  </div>
+</div>
+
+<script>
+// TEXTO QUE SE VA A ESCRIBIR
+const mensaje = "Mi amor sos la mejor persona del mundo entero y sos toda para mí. 💙";
+let i = 0;
+const velocidad = 50; // menor = más rápido
+
+function escribir() {
+  if (i < mensaje.length) {
+    document.getElementById("texto-maquina").textContent += mensaje.charAt(i);
+    i++;
+    setTimeout(escribir, velocidad);
+  }
+}
+
+escribir();
+
+// Corazones
+function crearCorazon() {
+  const h = document.createElement("div");
+  h.classList.add("small-heart");
+
+  const x = (Math.random() - 0.5) * 600 + "px";
+  const y = (Math.random() - 0.5) * 600 + "px";
+
+  h.style.setProperty('--x', x);
+  h.style.setProperty('--y', y);
+
+  h.style.left = "50%";
+  h.style.top = "50%";
+
+  document.body.appendChild(h);
+
+  setTimeout(() => {
+    h.remove();
+  }, 4000);
+}
+
+setInterval(crearCorazon, 100);
+</script>
+
+</body>
+</html>
